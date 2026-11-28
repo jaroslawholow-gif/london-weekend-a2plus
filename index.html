@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A weekend in London · A2+ interactive exercises</title>
+<style>
+:root{--text:#111;--mid:#444;--faint:#777;--line:#bbb;--bg:#fff;--soft:#f3f3f3;--ok:#1a6b2f;--bad:#a12020}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI","Noto Sans",Roboto,Arial,sans-serif;color:var(--text);background:var(--bg)}
+header.top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--text);padding:8px 12px}
+header.top .row{max-width:820px;margin:0 auto;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+header.top h1{font-size:16px;margin:0}
+header.top .lvl{font-size:12px;font-weight:700;white-space:nowrap}
+nav{max-width:820px;margin:6px auto 0;display:flex;gap:4px;overflow-x:auto;padding-bottom:2px}
+nav button{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--mid);font:inherit;font-size:13px;padding:3px 9px;border-radius:4px;cursor:pointer}
+nav button.active{background:var(--text);color:#fff;border-color:var(--text)}
+nav button.done::after{content:" ✓"}
+main{max-width:820px;margin:0 auto;padding:14px 14px 90px}
+section.ex{display:none}
+section.ex.active{display:block}
+h2{font-size:20px;margin:6px 0 2px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.badge{font-size:12px;border:1px solid var(--line);border-radius:3px;padding:1px 7px;color:var(--mid)}
+.instr{font-style:italic;color:var(--mid);margin:4px 0 12px}
+.item{border-top:1px solid #e3e3e3;padding:10px 4px}
+.item .q{margin:0 0 6px}
+.item.ok{background:#f1f8f2;border-left:4px solid var(--ok)}
+.item.bad{background:#fbf1f1;border-left:4px solid var(--bad)}
+.opts{display:flex;flex-wrap:wrap;gap:6px 8px}
+.opts label{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:6px;padding:6px 10px;cursor:pointer;min-height:40px;background:#fff}
+.opts label.key{border-color:var(--ok);background:#e5f3e8;font-weight:700}
+.opts input{margin:0;width:18px;height:18px}
+select,input[type=text],textarea{font:inherit;padding:7px 8px;border:1px solid #888;border-radius:6px;background:#fff;color:var(--text);max-width:100%}
+input[type=text]{width:12em}
+.fb{font-size:14px;margin-top:4px;color:var(--bad);min-height:1px}
+.item.ok .fb{color:var(--ok)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+button.btn{font:inherit;border:1px solid var(--text);background:var(--text);color:#fff;border-radius:6px;padding:9px 16px;cursor:pointer;min-height:42px}
+button.btn.ghost{background:#fff;color:var(--text)}
+button.btn:disabled{opacity:.4;cursor:default}
+.score{font-weight:700}
+.box{border:1px solid var(--line);border-radius:6px;padding:12px 14px;background:var(--soft);margin:10px 0}
+.box h3{margin:0 0 6px;font-size:16px}
+.text p{margin:0 0 8px}
+.bank{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.bank span{border:1px solid var(--text);border-radius:4px;padding:2px 9px;font-weight:600;font-size:15px}
+.roles{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.roles button{font:inherit;border:1px solid var(--text);background:#fff;border-radius:6px;padding:8px 18px;cursor:pointer;font-weight:700}
+.roles button.active{background:var(--text);color:#fff}
+.letter{font-size:40px;font-weight:800;border:2px solid var(--text);display:inline-block;width:64px;height:64px;line-height:60px;text-align:center;border-radius:8px}
+.tick{display:block;margin:6px 0}
+.tick input{width:18px;height:18px;margin-right:8px;vertical-align:middle}
+textarea{width:100%;min-height:170px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left}
+.pager{display:flex;justify-content:space-between;margin-top:22px}
+.small{font-size:13px;color:var(--faint)}
+.hidden{display:none!important}
+.pbar{height:14px;border:1px solid var(--text);border-radius:7px;overflow:hidden;background:#fff;margin:6px 0 12px}
+.pbar i{display:block;height:100%;background:var(--text)}
+td.low{font-weight:700;color:var(--bad)}td.good{color:var(--ok)}
+.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;word-break:break-all;background:#fff;border:1px dashed #888;padding:8px;border-radius:6px;margin:6px 0}
+@media print{header.top,.bar,.pager,nav,.noprint{display:none!important}section.ex{display:none!important}section#ex-summary{display:block!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="row"><h1>A weekend in London</h1><span class="lvl">Class level A2+ · mixed skills</span></div>
+  <div class="row" style="margin-top:6px"><label style="font-size:13px">Name: <input id="who" type="text" autocomplete="off" placeholder="first name" style="width:9em;padding:4px 6px;font-size:14px"></label> <label style="font-size:13px">Class: <input id="cls" type="text" autocomplete="off" placeholder="e.g. 2B" style="width:5em;padding:4px 6px;font-size:14px"></label> <span id="sync" class="small"></span></div>
+  <nav id="nav" aria-label="Exercises"></nav>
+</header>
+<main id="main"></main>
+
+<script>
+"use strict";
+/* ---------- helpers ---------- */
+const $ = (t, a, ...kids) => { const e = document.createElement(t);
+  for (const k in (a||{})) { if (k === "html") e.innerHTML = a[k]; else if (k === "class") e.className = a[k]; else e.setAttribute(k, a[k]); }
+  kids.forEach(c => e.append(c)); return e; };
+const norm = s => s.toLowerCase().replace(/[‘’`]/g, "'").replace(/\s+/g, " ").replace(/[.!?]+$/,"").trim();
+let uid = 0;
+const results = {};      // id -> {got,total,title}
+const tries = {}, first = {}, secs = {}; let studentName = "";
+const ROWS = [["match","1 Match"],["gaps","2 Gap-fill"],["phrases","3 Choose the word"],["reading","4 Reading"],["notice","5 Notice"],["choose","6 Choose the form"],["verbs","7 Write the verb"],["errors","8 Correct sentence"],["team_letters","9 Team puzzle"],["write","10 Postcard (words)"],["quiz","11 Quiz"]];
+const secId = id => id === "team_letters" ? "team" : id;
+const mins = id => Math.round((secs[secId(id)] || 0) / 6000) / 10;
+function codeString() { const parts = ROWS.filter(r => results[r[0]]).map(r => r[0] + "=" + results[r[0]].got + "/" + results[r[0]].total);
+  const t = Math.round(Object.values(secs).reduce((a, b) => a + b, 0) / 6000) / 10; return (studentName || "?").replace(/[|,=]/g, " ") + "|" + parts.join(",") + "|t=" + t; }
+
+/* ---------- block builders: each returns {node, check, reveal, reset, total} ---------- */
+function choiceBlock(items) {
+  const name0 = "c" + (++uid), refs = [];
+  const node = $("div");
+  items.forEach((it, i) => {
+    const name = name0 + "_" + i;
+    const box = $("div", {class:"item"});
+    box.append($("p", {class:"q", html:(items.length>1 ? (i+1)+". " : "") + it.q}));
+    const opts = $("div", {class:"opts", role:"radiogroup"});
+    const labels = it.o.map((t, j) => { const l = $("label"); const r = $("input", {type:"radio", name, value:j});
+      l.append(r, document.createTextNode(" "), $("span", {html:t})); opts.append(l); return l; });
+    box.append(opts); const fb = $("div", {class:"fb", "aria-live":"polite"}); box.append(fb); node.append(box);
+    refs.push({box, labels, fb, a:it.a, why:it.why||""});
+  });
+  const chosen = r => { const c = r.box.querySelector("input:checked"); return c ? +c.value : -1; };
+  return { node, total: items.length,
+    check() { let got = 0; refs.forEach(r => { const v = chosen(r); const ok = v === r.a;
+      r.box.classList.toggle("ok", ok); r.box.classList.toggle("bad", !ok);
+      r.fb.textContent = v < 0 ? "Choose an answer." : (ok ? "Correct. " + r.why : "Not yet. Try again or read the text again."); if (ok) got++; }); return got; },
+    reveal() { refs.forEach(r => { r.labels[r.a].classList.add("key"); if (r.why) r.fb.textContent = r.why; }); },
+    reset() { refs.forEach(r => { r.box.classList.remove("ok","bad"); r.fb.textContent = ""; r.labels.forEach(l => { l.classList.remove("key"); l.querySelector("input").checked = false; }); }); } };
+}
+function selectBlock(items, bank) {
+  const node = $("div"), refs = [];
+  items.forEach((it, i) => {
+    const box = $("div", {class:"item"});
+    const sel = $("select", {"aria-label":"Answer " + (i+1)});
+    sel.append($("option", {value:""}, "— choose —")); bank.forEach(b => sel.append($("option", {value:b}, b)));
+    const q = $("p", {class:"q"}); q.append(document.createTextNode((i+1) + ". "));
+    const parts = it.q.split("___"); q.append($("span", {html:parts[0]}), sel, $("span", {html:parts[1]||""}));
+    const fb = $("div", {class:"fb", "aria-live":"polite"}); box.append(q, fb); node.append(box); refs.push({box, sel, fb, a:it.a});
+  });
+  return { node, total: items.length,
+    check() { let got = 0; refs.forEach(r => { const ok = r.sel.value === r.a; r.box.classList.toggle("ok", ok); r.box.classList.toggle("bad", !ok);
+      r.fb.textContent = r.sel.value === "" ? "Choose an answer." : (ok ? "Correct." : "Not yet."); if (ok) got++; }); return got; },
+    reveal() { refs.forEach(r => { r.sel.value = r.a; r.fb.textContent = "Answer: " + r.a; }); },
+    reset() { refs.forEach(r => { r.sel.value = ""; r.box.classList.remove("ok","bad"); r.fb.textContent = ""; }); } };
+}
+function typeBlock(items) {
+  const node = $("div"), refs = [];
+  items.forEach((it, i) => {
+    const box = $("div", {class:"item"}); const inp = $("input", {type:"text", autocomplete:"off", autocapitalize:"off", spellcheck:"false", "aria-label":"Answer " + (i+1)});
+    const q = $("p", {class:"q"}); const parts = it.q.split("___");
+    q.append(document.createTextNode((i+1) + ". "), $("span", {html:parts[0]}), inp, $("span", {html:parts[1]||""}));
+    const fb = $("div", {class:"fb", "aria-live":"polite"}); box.append(q, fb); node.append(box); refs.push({box, inp, fb, a:it.a.map(norm)});
+  });
+  return { node, total: items.length,
+    check() { let got = 0; refs.forEach(r => { const v = norm(r.inp.value); const ok = r.a.includes(v); r.box.classList.toggle("ok", ok); r.box.classList.toggle("bad", !ok);
+      r.fb.textContent = v === "" ? "Write an answer." : (ok ? "Correct." : "Not yet. Check the time word and the verb form."); if (ok) got++; }); return got; },
+    reveal() { refs.forEach(r => { r.fb.textContent = "Answer: " + r.a[0]; }); },
+    reset() { refs.forEach(r => { r.inp.value = ""; r.box.classList.remove("ok","bad"); r.fb.textContent = ""; }); } };
+}
+
+/* ---------- exercise wrapper ---------- */
+const sections = [];   // {id, node}
+function addSection(id, title, mode, mins, instr, blocks, extraTop, extraBottom) {
+  const s = $("section", {class:"ex", id:"ex-" + id});
+  s.append($("h2", {}, title));
+  const meta = $("div", {class:"meta"}); meta.append($("span", {class:"badge"}, mode)); if (mins) meta.append($("span", {class:"badge"}, "about " + mins + " min"));
+  s.append(meta);
+  if (instr) s.append($("p", {class:"instr", html:instr}));
+  if (extraTop) s.append(extraTop);
+  blocks.forEach(b => s.append(b.node));
+  if (extraBottom) s.append(extraBottom);
+  const total = blocks.reduce((n, b) => n + b.total, 0);
+  const score = $("span", {class:"score"}), chk = $("button", {class:"btn"}, "Check answers"), show = $("button", {class:"btn ghost", disabled:""}, "Show answers"), rst = $("button", {class:"btn ghost"}, "Try again");
+  chk.onclick = () => { let got = 0; blocks.forEach(b => got += b.check()); score.textContent = got + " / " + total; results[id] = {got, total, title}; tries[id] = (tries[id] || 0) + 1; if (!(id in first)) first[id] = got; show.disabled = false; markDone(id); queueSend(); };
+  show.onclick = () => blocks.forEach(b => b.reveal());
+  rst.onclick = () => { blocks.forEach(b => b.reset()); score.textContent = ""; show.disabled = true; };
+  s.append($("div", {class:"bar"}, chk, show, rst, score));
+  sections.push({id, title, node:s}); return s;
+}
+
+
+
+/* ---------- TEACHER SETUP: automatic progress sending ----------
+   1. Follow the setup steps in the teacher's report (Google Apps Script web app).
+   2. Paste the web app URL between the quotes below, and use the same secret key as in the script.
+   Leave COLLECT_URL empty to switch sending off (students then use the copy-code method). */
+let COLLECT_URL = "https://script.google.com/macros/s/AKfycbwFYXTr7hZ2x5BSZeJNsBPSfjzztOylIsX3F9Q-HwVe03oMk39GxF9v_W79dEeEcTql/exec";
+let COLLECT_KEY = "7Kx92mQwLz4n";
+/* ---------------------------------------------------------------- */
+const sessionId = Math.random().toString(36).slice(2, 10);
+let studentClass = "", sendTimer = null;
+function allSecs() { return Math.round((Object.values(secs).reduce((a, b) => a + b, 0) + (Date.now() - tStart)) / 6000) / 10; }
+function payload() { const rows = {}; ROWS.forEach(r => { const x = results[r[0]]; if (x && x.total) rows[r[0]] = [x.got, x.total]; });
+  return {key:COLLECT_KEY, session:sessionId, cls:studentClass, name:studentName, rows, mins:allSecs()}; }
+function queueSend(now) {
+  if (!COLLECT_URL) return; if (!studentName) { setSync("Type your name so your teacher can see your progress."); return; }
+  clearTimeout(sendTimer);
+  sendTimer = setTimeout(() => { const el = document.getElementById("sync");
+    fetch(COLLECT_URL, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(payload())})
+      .then(() => setSync("Progress sent to your teacher at " + new Date().toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"})))
+      .catch(() => setSync("Not sent: no connection. Your code still works.")); }, now ? 300 : 800 + Math.random() * 4000);
+}
+function setSync(t) { const el = document.getElementById("sync"); if (el) el.textContent = t; }
+
+/* ---------- progress reports ---------- */
+function addReport(id, label, short, upto) {
+  const s = $("section", {class:"ex", id:"ex-" + id});
+  s.append($("h2", {}, label), $("p", {class:"instr"}, "This is your progress so far. Look at it, repeat any weak exercise, then continue. Show your code to your teacher when asked."));
+  const body = $("div"); s.append(body);
+  const refresh = () => {
+    body.innerHTML = ""; const rows = ROWS.slice(0, upto); const done = rows.filter(r => results[r[0]]);
+    let g = 0, t = 0; done.forEach(r => { g += results[r[0]].got; t += results[r[0]].total; });
+    const pct = t ? Math.round(100 * g / t) : 0;
+    body.append($("p", {html:"<b>" + (studentName || "Student") + "</b>: " + done.length + " of " + rows.length + " exercises done · overall score " + (t ? pct + "%" : "not yet")}));
+    const bar = $("div", {class:"pbar"}); bar.append($("i", {style:"width:" + Math.round(100 * done.length / rows.length) + "%"})); body.append(bar);
+    const tb = $("table"); tb.append($("tr", {html:"<th>Exercise</th><th>First try</th><th>Latest</th><th>Tries</th><th>Min</th>"}));
+    rows.forEach(r => { const x = results[r[0]], tr = $("tr"); const low = x && x.total && x.got / x.total < 0.6;
+      const isW = r[0] === "write", sid = secId(r[0]);
+      tr.append($("td", {}, r[1]), $("td", {}, x ? (isW ? "—" : (r[0] in first ? first[r[0]] + " / " + x.total : "—")) : "not done"),
+        $("td", {class:x ? (low ? "low" : "good") : ""}, x ? x.got + " / " + x.total : "—"), $("td", {}, x ? (tries[r[0]] || (isW ? "—" : "—")) : "—"), $("td", {}, mins(r[0]) || "—")); tb.append(tr); });
+    body.append(tb);
+    const weak = done.filter(r => results[r[0]].total && results[r[0]].got / results[r[0]].total < 0.6), todo = rows.filter(r => !results[r[0]]);
+    const adv = $("div", {class:"box"}); adv.append($("h3", {}, "What to do next"));
+    if (!done.length) adv.append($("p", {}, "You have not finished any exercise yet. Go back and press “Check answers”."));
+    todo.forEach(r => { const b = $("button", {class:"btn ghost", style:"margin:3px 6px 3px 0"}, "Do: " + r[1]); b.onclick = () => go(sections.findIndex(x => x.id === secId(r[0]))); adv.append(b); });
+    weak.forEach(r => { const b = $("button", {class:"btn ghost", style:"margin:3px 6px 3px 0"}, "Try again: " + r[1]); b.onclick = () => go(sections.findIndex(x => x.id === secId(r[0]))); adv.append(b); });
+    if (done.length && !weak.length && !todo.length) adv.append($("p", {}, "Good work. All exercises so far are above 60%. Continue."));
+    body.append(adv);
+    body.append($("h3", {}, "Your code for the teacher"), $("div", {class:"code", id:"code-" + id}, codeString()));
+    const cp = $("button", {class:"btn ghost"}, "Copy my code"); cp.onclick = () => { const r = document.createRange(); r.selectNodeContents(document.getElementById("code-" + id)); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); try { document.execCommand("copy"); cp.textContent = "Copied"; setTimeout(() => cp.textContent = "Copy my code", 1500); } catch (e) {} };
+    body.append(cp, $("p", {class:"small"}, "Nothing is sent automatically. Time is time spent on each screen."));
+  };
+  sections.push({id, title:label, node:s, refresh, label:short});
+}
+
+/* ---------- 1  Match ---------- */
+const bank1 = ["luggage","platform","sightseeing","crowded","book a room","miss a train","get lost"];
+addSection("match", "1  Match the words", "Pairs · one device per pair", 5,
+  "Read the meanings. Choose the correct word or phrase for each one. Take turns with your partner.",
+  [selectBlock([
+    {q:"the bags and suitcases you take with you when you travel: ___", a:"luggage"},
+    {q:"the place at a station where you wait for a train: ___", a:"platform"},
+    {q:"visiting interesting places on holiday: ___", a:"sightseeing"},
+    {q:"full of people: ___", a:"crowded"},
+    {q:"ask for a hotel room for a day in the future: ___", a:"book a room"},
+    {q:"arrive too late to get on a train: ___", a:"miss a train"},
+    {q:"not know where you are or how to get to a place: ___", a:"get lost"}
+  ], bank1)]);
+
+/* ---------- 2  Gap-fill ---------- */
+const bank2 = ["book","miss","platform","luggage","sightseeing","crowded","lost"];
+addSection("gaps", "2  Complete the sentences", "Pairs · one device per pair", 7,
+  "Choose one word for each gap. Each word is used once.",
+  [selectBlock([
+    {q:"We want to stay in London in July, so we must ___ a hotel room soon.", a:"book"},
+    {q:"Hurry up! If we are late, we will ___ the train.", a:"miss"},
+    {q:"Our train leaves from ___ 4.", a:"platform"},
+    {q:"I only have one small bag. I don't have much ___.", a:"luggage"},
+    {q:"On Saturday we went ___ and saw the castle.", a:"sightseeing"},
+    {q:"The market was very ___ on Sunday. There were people everywhere.", a:"crowded"},
+    {q:"I don't know this street. I think we are ___.", a:"lost"}
+  ], bank2)],
+  (() => { const b = $("div", {class:"bank"}); bank2.forEach(w => b.append($("span", {}, w))); return b; })());
+
+/* ---------- 3  Choose the phrase ---------- */
+addSection("phrases", "3  Choose the correct word", "Individual, then compare with your partner (show your screens)", 8,
+  "Choose the best answer. Think about the whole phrase.",
+  [choiceBlock([
+    {q:"I'm sorry I'm late. I ___ my bus.", o:["missed","lost","booked"], a:0},
+    {q:"We ___ two tickets for the concert online.", o:["missed","booked","got lost"], a:1},
+    {q:"We always ___ sightseeing when we visit a new city.", o:["make","take","go"], a:2},
+    {q:"We got ___ in the old town and asked a police officer for help.", o:["lose","lost","loss"], a:1},
+    {q:"Please keep your ___ with you at the station.", o:["luggages","a luggage","luggage"], a:2, why:"Luggage has no plural form."}
+  ])]);
+
+addReport("cp1","Progress check 1: vocabulary","P1",3);
+/* ---------- 4  Reading ---------- */
+const readingText = $("div", {class:"box text"},
+  $("h3", {}, "Message from Anna"),
+  $("p", {html:"Hi Tom,"}),
+  $("p", {html:"I'm writing from London! Maya and I arrived on Friday evening. We booked a small hotel room two months ago, and it is a good one."}),
+  $("p", {html:"Our train left from platform 3. We almost missed it because the station was crowded, and we ran with our heavy luggage!"}),
+  $("p", {html:"Yesterday we did some sightseeing. We saw Big Ben and walked along the river. In the afternoon we got lost near Covent Garden, but a friendly woman showed us the way."}),
+  $("p", {html:"I have visited London three times, but Maya has never been here before. She has tried fish and chips and she loves it. We haven't visited the British Museum yet, so we are going there tomorrow."}),
+  $("p", {html:"See you next week!<br>Anna"}));
+const TFNG = ["True","False","Not given"];
+addSection("reading", "4  Read Anna's message", "Individual reading (5 min), then compare with a partner", 25,
+  "Read the message. Then do tasks A–C. <em>Not given</em> means the message does not say.",
+  [ choiceBlock([{q:"<b>A.</b> Which title is best for the message?", o:["A weekend in London","A problem with the hotel","Learning English in London"], a:0}]),
+    choiceBlock([
+      {q:"<b>B1.</b> Anna and Maya booked the hotel two months ago.", o:TFNG, a:0},
+      {q:"<b>B2.</b> They went to London by plane.", o:TFNG, a:1, why:"They went by train."},
+      {q:"<b>B3.</b> They missed their train.", o:TFNG, a:1, why:"They almost missed it."},
+      {q:"<b>B4.</b> Anna has been to London before.", o:TFNG, a:0},
+      {q:"<b>B5.</b> The hotel is near the river.", o:TFNG, a:2, why:"The message does not say where the hotel is."},
+      {q:"<b>B6.</b> They have visited the British Museum.", o:TFNG, a:1, why:"They haven't visited it yet."}
+    ]),
+    choiceBlock([
+      {q:"<b>C1.</b> Why did Anna and Maya run at the station?", o:["They were nearly late for the train.","They were looking for the hotel.","They wanted to buy tickets."], a:0},
+      {q:"<b>C2.</b> In “We almost missed <u>it</u>”, what does “it” mean?", o:["the station","the train","the luggage"], a:1}
+    ]) ], readingText);
+
+addReport("cp2","Progress check 2: reading","P2",4);
+/* ---------- 5  Notice ---------- */
+const PS = "Past simple: a finished time", PP = "Present perfect: experience / not yet";
+addSection("notice", "5  Notice the grammar", "Pairs · one device per pair", 8,
+  "Look at the <b>bold</b> verbs from Anna's message. Which group does each sentence belong to?",
+  [choiceBlock([
+    {q:"We <b>booked</b> a small hotel room two months ago.", o:[PS,PP], a:0},
+    {q:"I <b>have visited</b> London three times.", o:[PS,PP], a:1},
+    {q:"We <b>saw</b> Big Ben and walked along the river.", o:[PS,PP], a:0},
+    {q:"Maya <b>has never been</b> here before.", o:[PS,PP], a:1},
+    {q:"We <b>haven't visited</b> the British Museum yet.", o:[PS,PP], a:1},
+    {q:"A friendly woman <b>showed</b> us the way.", o:[PS,PP], a:0},
+    {q:"Our train <b>left</b> from platform 3.", o:[PS,PP], a:0},
+    {q:"She <b>has tried</b> fish and chips.", o:[PS,PP], a:1}
+  ]),
+  choiceBlock([
+    {q:"<b>Rule 1.</b> We use the ___ for things that finished at a time in the past (<i>two months ago, yesterday, last week</i>).", o:["past simple","present perfect"], a:0},
+    {q:"<b>Rule 2.</b> We use the ___ for experiences when the time is not important (<i>ever, never, three times, yet</i>).", o:["past simple","present perfect"], a:1}
+  ])]);
+
+/* ---------- 6  Choose the form ---------- */
+addSection("choose", "6  Choose the correct form", "Individual", 8,
+  "Choose the correct answer. Look at the time words.",
+  [choiceBlock([
+    {q:"I ___ my passport two days ago.", o:["got","have got"], a:0},
+    {q:"___ you ever been to Gdańsk?", o:["Have","Did"], a:0},
+    {q:"We ___ to the British Museum last Sunday.", o:["have been","went"], a:1},
+    {q:"I ___ on a double-decker bus before.", o:["have never been","never be"], a:0},
+    {q:"When ___ you ___ at the hotel?", o:["did / arrive","have / arrived"], a:0}
+  ])]);
+
+/* ---------- 7  Write the verb ---------- */
+addSection("verbs", "7  Write the verb", "Individual", 10,
+  "Write the correct form of the verb in brackets. Use the present perfect or the past simple.",
+  [typeBlock([
+    {q:"Ben ___ (never / be) to Poland.", a:["has never been"]},
+    {q:"We ___ (see) the Eiffel Tower last summer.", a:["saw"]},
+    {q:"Have you ever ___ (eat) Indian food?", a:["eaten"]},
+    {q:"I ___ (not / finish) my homework yet.", a:["haven't finished","have not finished"]},
+    {q:"We ___ (miss) the bus yesterday, so we walked.", a:["missed"]},
+    {q:"My parents ___ (buy) a new car last month.", a:["bought"]}
+  ])]);
+
+/* ---------- 8  Find the correct sentence ---------- */
+addSection("errors", "8  Find the correct sentence", "Pairs · one device per pair", 9,
+  "Only one sentence in each group is correct. Choose it. Explain your choice with your partner by pointing to the mistake.",
+  [choiceBlock([
+    {q:"Group 1", o:["I have seen that film yesterday.","I have see that film yesterday.","I saw that film yesterday."], a:2},
+    {q:"Group 2", o:["Have you ever been to London?","Did you ever been to London?","Are you ever been to London?"], a:0},
+    {q:"Group 3", o:["She has left her bag on the train last week.","She has leave her bag on the train last week.","She left her bag on the train last week."], a:2},
+    {q:"Group 4", o:["We not have visited the museum yet.","We haven't visited the museum yet.","We hasn't visited the museum yet."], a:1},
+    {q:"Group 5", o:["My brother has never eaten sushi.","My brother has never ate sushi.","My brother never has eat sushi."], a:0}
+  ])]);
+
+addReport("cp3","Progress check 3: grammar","P3",8);
+/* ---------- 9  Team puzzle (groups of 4) ---------- */
+(function teamPuzzle() {
+  const roles = {
+    A: {name:"Kasia", letter:"T", card:"Hello from Edinburgh! I travelled here by bus last Friday. The bus was very crowded, but the journey was fun. I have never been to Scotland before, so everything is new. Yesterday I did some sightseeing and visited the castle.",
+        qs:[{q:"How did Kasia travel to Edinburgh?", o:["by bus","by train","by plane"], a:0},
+            {q:"Kasia has been to Scotland before.", o:["True","False"], a:1}]},
+    B: {name:"Marek", letter:"R", card:"Hello from Rome! My hotel is near the station. I booked it online a month ago. On the first day I got lost, but a taxi driver helped me. I have tried real Italian pizza twice, and I want to try more!",
+        qs:[{q:"When did Marek book his hotel?", o:["a month ago","yesterday","last year"], a:0},
+            {q:"What happened on Marek's first day?", o:["He got lost.","He missed a train.","He lost his luggage."], a:0}]},
+    C: {name:"Ola", letter:"I", card:"Hi from Prague! We arrived on platform 5 at 12 o'clock. I haven't seen the famous clock yet, but I will see it tomorrow. My luggage is very heavy because I bought two big presents.",
+        qs:[{q:"Which platform did they arrive at?", o:["platform 3","platform 5","platform 12"], a:1},
+            {q:"Ola has seen the famous clock.", o:["True","False"], a:1}]},
+    D: {name:"Piotr", letter:"P", card:"Hi from Berlin! I missed my first train, so I arrived late. I have visited Berlin four times, so I did not need a map. Today I am going sightseeing with my cousin.",
+        qs:[{q:"Why did Piotr arrive late?", o:["He got lost.","He missed his first train.","The station was crowded."], a:1},
+            {q:"How many times has Piotr visited Berlin?", o:["two","four","five"], a:1}]}
+  };
+  const intro = $("div", {class:"box"}, $("h3", {}, "How it works"),
+    $("p", {html:"Work in a group of <b>4</b>. Each person chooses a different role (A, B, C or D) and reads <b>only their own card</b>. Answer your two questions. When both are correct, you get a <b>letter</b>. Put the four letters in order <b>A–B–C–D</b> to make a word. Then type the word and finish the group challenge."}));
+  const roleBar = $("div", {class:"roles", role:"tablist"}), stage = $("div");
+  const challenge = choiceBlock([
+    {q:"<b>Challenge 1.</b> Who says they have visited the city before?", o:["Kasia","Marek","Ola","Piotr"], a:3},
+    {q:"<b>Challenge 2.</b> Who has not seen a famous sight yet?", o:["Kasia","Marek","Ola","Piotr"], a:2},
+    {q:"<b>Challenge 3.</b> Who booked a hotel before the trip?", o:["Kasia","Marek","Ola","Piotr"], a:1}
+  ]);
+  const wordIn = $("input", {type:"text", autocomplete:"off", autocapitalize:"off", "aria-label":"Team word", style:"width:8em;text-transform:uppercase"});
+  const wordFb = $("div", {class:"fb"}); let wordOk = false;
+  const blocks = {}, letterBoxes = {}, status = {};
+  Object.keys(roles).forEach(k => {
+    const r = roles[k]; const b = choiceBlock(r.qs); blocks[k] = b;
+    const wrap = $("div", {class:"hidden"}); wrap.append($("div", {class:"box text"}, $("h3", {}, "Card " + k + " · " + r.name), $("p", {}, r.card)), b.node);
+    const lb = $("div", {style:"margin:8px 0"}); const msg = $("div", {class:"fb"});
+    const btn = $("button", {class:"btn"}, "Check my two answers");
+    btn.onclick = () => { const got = b.check(); lb.innerHTML = ""; if (got === b.total) { lb.append($("span", {class:"small"}, "Your letter: "), $("span", {class:"letter"}, r.letter)); msg.textContent = ""; status[k] = true; }
+      else { msg.textContent = "Both answers must be correct to get your letter."; status[k] = false; } updateScore(); };
+    wrap.append($("div", {class:"bar"}, btn), lb, msg); stage.append(wrap); letterBoxes[k] = wrap;
+    const rb = $("button", {role:"tab"}, "Role " + k); rb.onclick = () => { Object.keys(letterBoxes).forEach(x => letterBoxes[x].classList.add("hidden")); wrap.classList.remove("hidden");
+      [...roleBar.children].forEach(c => c.classList.remove("active")); rb.classList.add("active"); }; roleBar.append(rb);
+  });
+  const wordBox = $("div", {class:"box"}, $("h3", {}, "Team word"), $("p", {class:"small"}, "Put the four letters in order A–B–C–D."), wordIn, " ");
+  const wbtn = $("button", {class:"btn"}, "Check word"); wbtn.onclick = () => { wordOk = norm(wordIn.value) === "trip"; wordFb.textContent = wordOk ? "Correct! Now do the group challenge." : "Not yet. Check that all four letters are in the right order."; wordFb.style.color = wordOk ? "var(--ok)" : "var(--bad)"; updateScore(); };
+  wordBox.append(wbtn, wordFb);
+  const s = addSection("team", "9  Team puzzle", "Group of 4 · each person has a device (or share one card at a time)", 15, "", [challenge], null, null);
+  // restructure: insert custom parts before the challenge block
+  const h = s.querySelector(".instr");
+  s.insertBefore(intro, challenge.node); s.insertBefore(roleBar, challenge.node); s.insertBefore(stage, challenge.node); s.insertBefore(wordBox, challenge.node);
+  const scoreEl = s.querySelector(".bar .score");
+  function updateScore() { const n = Object.values(status).filter(Boolean).length; scoreEl.textContent = "Letters: " + n + "/4" + (wordOk ? " · word solved" : ""); results.team_letters = {got:n + (wordOk ? 1 : 0), total:5, title:"9  Team puzzle: letters and word"}; if (n === 4 && wordOk) markDone("team"); queueSend(); }
+  roleBar.firstChild.click();
+})();
+
+addReport("cp4","Progress check 4: team puzzle","P4",9);
+/* ---------- 10  Writing ---------- */
+(function writing() {
+  const task = $("div", {class:"box"}, $("h3", {}, "Your task"),
+    $("p", {html:"Write a postcard (50–70 words) from a real or imaginary trip. Include:"}),
+    $("ul", {html:"<li>at least <b>3</b> of these words: <b>luggage, platform, sightseeing, crowded, book, miss, lost</b></li><li><b>1</b> sentence with <i>have / has / haven't / hasn't</i> + past participle (experience)</li><li><b>2</b> sentences about finished events in the past (past simple)</li>"}));
+  const ta = $("textarea", {"aria-label":"Your postcard", placeholder:"Hi …,\n"});
+  const count = $("div", {class:"small"}), found = $("div", {class:"small"});
+  const pats = {luggage:/\bluggage\b/i, platform:/\bplatforms?\b/i, sightseeing:/\bsightseeing\b/i, crowded:/\bcrowded\b/i, book:/\bbook(s|ed|ing)?\b/i, miss:/\bmiss(es|ed|ing)?\b/i, lost:/\blost\b/i};
+  const update = () => { const w = (ta.value.trim().match(/\S+/g) || []).length; const used = Object.keys(pats).filter(k => pats[k].test(ta.value));
+    count.textContent = "Words: " + w + " (aim for 50–70)"; found.textContent = "Target words found: " + used.length + " / 3 needed" + (used.length ? " — " + used.join(", ") : ""); };
+  ta.addEventListener("input", update); update();
+  const check = $("div", {class:"box"}, $("h3", {}, "Partner check (swap screens or paper)"));
+  ["The postcard has at least 3 target words.","It has 1 sentence with have/has + past participle.","It has 2 sentences about finished events in the past.","The verbs look correct (for example: I saw, not I have seen yesterday).","It has 50–70 words."].forEach(t => {
+    const l = $("label", {class:"tick"}); l.append($("input", {type:"checkbox"}), document.createTextNode(t)); check.append(l); });
+  const copy = $("button", {class:"btn ghost"}, "Copy my text"); copy.onclick = () => { ta.select(); try { document.execCommand("copy"); copy.textContent = "Copied"; setTimeout(() => copy.textContent = "Copy my text", 1500); } catch (e) {} };
+  const s = addSection("write", "10  Write a postcard", "Individual writing, then partner check", 15, "", [], task, null);
+  s.append(ta, count, found, $("div", {class:"bar"}, copy, $("button", {class:"btn ghost", onclick:"window.print()"}, "Print")), check);
+  s.querySelector(".bar").remove();   // no Check/Show buttons for free writing
+  ta.addEventListener("input", () => { const w = (ta.value.trim().match(/\S+/g)||[]).length; results.write = {got:Math.min(w, 50), total:50, title:"10  Postcard (words written, aim 50–70)"}; if (w >= 50) markDone("write"); clearTimeout(window._wt); window._wt = setTimeout(queueSend, 4000); });
+})();
+
+addReport("cp5","Progress check 5: writing","P5",10);
+/* ---------- 11  Quick quiz ---------- */
+addSection("quiz", "11  Final quick quiz", "Individual", 5,
+  "Choose the best answer. Do it without looking back.",
+  [choiceBlock([
+    {q:"We ___ a table at the restaurant for seven o'clock.", o:["booked","missed","crowded"], a:0},
+    {q:"Excuse me, I'm ___. Where is the station?", o:["luggage","lost","platform"], a:1},
+    {q:"Tomek ___ a bad cold last week.", o:["has had","had"], a:1},
+    {q:"I ___ never tried Japanese food.", o:["have","did","am"], a:0},
+    {q:"Dawid ___ his homework yet.", o:["doesn't finish","not finished","hasn't finished"], a:2},
+    {q:"We ___ the train last night, so we took a taxi.", o:["have missed","missed","miss"], a:1}
+  ])]);
+
+/* ---------- 12  Summary ---------- */
+(function summary() {
+  const s = $("section", {class:"ex", id:"ex-summary"});
+  s.append($("h2", {}, "12  My results"));
+  s.append($("p", {class:"instr"}, "Press “Show my results” after you finish. Nothing is saved or sent anywhere. Use Print to keep a copy."));
+  const tbl = $("div"); const btn = $("button", {class:"btn"}, "Show my results");
+  btn.onclick = () => { const t = $("table"); t.append($("tr", {html:"<th>Exercise</th><th>Score</th>"}));
+    const order = []; sections.forEach(x => { order.push(x.id); if (x.id === "team") order.push("team_letters"); });
+    order.forEach(id => { const r = results[id]; if (!r || id === "summary") return; t.append($("tr", {html:"<td>" + r.title + "</td><td>" + (r.total ? r.got + " / " + r.total : "—") + "</td>"})); });
+    tbl.innerHTML = ""; tbl.append(t); };
+  const refl = $("div", {class:"box"}, $("h3", {}, "I can …"));
+  ["use the words luggage, platform, sightseeing, crowded, book, miss and lost in sentences.","use the past simple for finished events (yesterday, two months ago).","use the present perfect for experiences (I have been to …, I haven't … yet).","write a short postcard about a trip."].forEach(t => {
+    const l = $("label", {class:"tick"}); l.append($("input", {type:"checkbox"}), document.createTextNode(t)); refl.append(l); });
+  s.append($("div", {class:"bar"}, btn, $("button", {class:"btn ghost", onclick:"window.print()"}, "Print")), tbl, refl);
+  sections.push({id:"summary", title:"12  Results", node:s});
+})();
+
+
+/* ---------- teacher view ---------- */
+(function teacher() {
+  const s = $("section", {class:"ex", id:"ex-teacher"});
+  s.append($("h2", {}, "Teacher: class overview"), $("p", {class:"instr"}, "Paste one student code per line (from the progress screens). The table shows scores, minutes and who is below 60%. Nothing leaves this page."));
+  const ta = $("textarea", {"aria-label":"Student codes", placeholder:"Anna K|match=7/7,gaps=6/7,phrases=5/5|t=14.2"}); const out = $("div");
+  const b = $("button", {class:"btn"}, "Build class table");
+  b.onclick = () => { const lines = ta.value.split(/\n/).map(x => x.trim()).filter(Boolean); out.innerHTML = "";
+    if (!lines.length) return; const tb = $("table"); const head = "<th>Student</th>" + ROWS.map((r, i) => "<th>" + r[1].split(" ")[0] + "</th>").join("") + "<th>Min</th><th>Overall</th>"; tb.append($("tr", {html:head}));
+    const sumG = {}, sumT = {}, cnt = {};
+    lines.forEach(l => { const [nm, sc = "", tm = ""] = l.split("|"); const m = {}; sc.split(",").forEach(p => { const mm = p.match(/^(\w+)=(\d+)\/(\d+)$/); if (mm) m[mm[1]] = [+mm[2], +mm[3]]; });
+      const tr = $("tr"); tr.append($("td", {}, nm)); let g = 0, t = 0;
+      ROWS.forEach(r => { const v = m[r[0]]; if (!v) { tr.append($("td", {}, "–")); return; } g += v[0]; t += v[1]; sumG[r[0]] = (sumG[r[0]] || 0) + v[0]; sumT[r[0]] = (sumT[r[0]] || 0) + v[1]; cnt[r[0]] = (cnt[r[0]] || 0) + 1;
+        tr.append($("td", {class:v[0] / v[1] < 0.6 ? "low" : ""}, v[0] + "/" + v[1])); });
+      tr.append($("td", {}, (tm.match(/t=([\d.]+)/) || [])[1] || "–"), $("td", {class:t && g / t < 0.6 ? "low" : ""}, t ? Math.round(100 * g / t) + "%" : "–")); tb.append(tr); });
+    const avg = $("tr"); avg.append($("td", {html:"<b>Class %</b>"})); ROWS.forEach(r => avg.append($("td", {}, sumT[r[0]] ? Math.round(100 * sumG[r[0]] / sumT[r[0]]) + "%" : "–"))); avg.append($("td"), $("td")); tb.append(avg);
+    out.append(tb, $("p", {class:"small"}, "Red = below 60%. The postcard column shows words written (aim 50–70). The class % row shows which exercise needs whole-class feedback.")); };
+  s.append(ta, $("div", {class:"bar"}, b), out);
+  sections.push({id:"teacher", title:"Teacher: class overview", node:s, label:"T"});
+})();
+
+/* ---------- navigation ---------- */
+const main = document.getElementById("main"), nav = document.getElementById("nav"); let cur = 0;
+const navBtns = [];
+sections.forEach((x, i) => { main.append(x.node); const b = $("button", {type:"button"}, x.label || (x.id === "summary" ? "12" : x.title.split("  ")[0])); b.title = x.title; b.onclick = () => go(i); nav.append(b); navBtns.push(b); });
+const pager = $("div", {class:"pager"}); const prev = $("button", {class:"btn ghost"}, "← Previous"), next = $("button", {class:"btn"}, "Next →");
+prev.onclick = () => go(cur - 1); next.onclick = () => go(cur + 1); pager.append(prev, next); main.append(pager);
+let tStart = Date.now();
+function go(i) { const now = Date.now(); const pid = sections[cur].id; secs[pid] = (secs[pid] || 0) + now - tStart; tStart = now; cur = Math.max(0, Math.min(sections.length - 1, i)); if (sections[cur].refresh) { sections[cur].refresh(); queueSend(true); } sections.forEach((x, j) => x.node.classList.toggle("active", j === cur)); navBtns.forEach((b, j) => b.classList.toggle("active", j === cur));
+  prev.disabled = cur === 0; next.disabled = cur === sections.length - 1; window.scrollTo(0, 0); }
+function markDone(id) { const i = sections.findIndex(x => x.id === id); if (i >= 0) navBtns[i].classList.add("done"); }
+document.getElementById("who").addEventListener("input", e => { studentName = e.target.value.trim(); clearTimeout(window._nt); window._nt = setTimeout(() => queueSend(), 1500); });
+document.getElementById("cls").addEventListener("input", e => { studentClass = e.target.value.trim(); });
+if (COLLECT_URL) setSync("Your name and scores are sent to your teacher.");
+go(0);
+</script>
+</body>
+</html>
